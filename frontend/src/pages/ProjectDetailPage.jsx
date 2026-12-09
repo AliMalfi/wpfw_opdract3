@@ -43,6 +43,10 @@ export default function ProjectDetailPage() {
 
   // 7. Het project tonen
   const project = result.project
+
+  // 8. Alleen een echte link (begint met http:// of https://) tonen we als knop
+  const heeftGithub = /^https?:\/\//.test(project.githubUrl ?? '')
+
   return (
     <article>
       <h1>{project.titel}</h1>
@@ -53,14 +57,18 @@ export default function ProjectDetailPage() {
         <dt>Datum</dt>
         <dd>{new Date(project.datum).toLocaleDateString('nl-NL')}</dd>
       </dl>
-      {project.githubUrl && (
-        <p>
-          <a href={project.githubUrl} target="_blank" rel="noreferrer">
+
+      {/* 9. Knoppen naast elkaar (zelfde stijl als op de homepagina) */}
+      <p className="hero-knoppen">
+        {heeftGithub && (
+          <a className="knop-link" href={project.githubUrl} target="_blank" rel="noreferrer">
             Bekijk op GitHub
           </a>
-        </p>
-      )}
-      <Link to="/projecten">← Terug naar projecten</Link>
+        )}
+        <Link className="knop-link secundair" to="/projecten">
+          ← Terug naar projecten
+        </Link>
+      </p>
     </article>
   )
 }
